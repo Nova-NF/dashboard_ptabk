@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Jalur Hauling dan Area Tambang PT. Anugerah Bara Kaltim</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  font-family:'Poppins',sans-serif;
+  background:#e6e9ee;
+  color:#1f2933;
+}
+
+/* HEADER */
+.header{
+  background:#1e3a5f;
+  color:#fff;
+  padding:18px;
+  text-align:center;
+}
+.header h1{margin:0;font-size:24px}
+.header p{margin:6px 0 0;font-size:13px;color:#cbd5e1}
+
+/* LAYOUT */
+.container{
+  display:grid;
+  grid-template-columns:1.2fr 0.8fr;
+  gap:16px;
+  padding:16px;
+  height:calc(100vh - 110px);
+}
+
+/* MAP */
+.map-card{
+  background:#f8fafc;
+  border-radius:10px;
+  padding:12px;
+  box-shadow:0 6px 14px rgba(0,0,0,.15);
+  display:flex;
+  flex-direction:column;
+}
+.map-card h3{
+  margin:0 0 8px;
+  font-size:15px;
+  text-align:center;
+  color:#1e3a5f;
+}
+.map-frame{
+  flex:1;
+  border:none;
+  border-radius:8px;
+}
+
+/* INFO PANEL */
+.info-panel{
+  background:#f8fafc;
+  border-radius:10px;
+  box-shadow:0 6px 14px rgba(0,0,0,.15);
+  padding:14px;
+  overflow-y:auto;
+}
+
+/* INFO CARDS */
+.card{
+  background:#e5e7eb;
+  border-radius:8px;
+  margin-bottom:12px;
+  overflow:hidden;
+  animation:fadeUp .6s ease;
+}
+
+.card-header{
+  padding:12px 14px;
+  cursor:pointer;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  background:#1e3a5f;
+  color:white;
+  font-size:14px;
+  font-weight:500;
+}
+
+.card-header span{
+  transition:transform .3s;
+}
+
+.card-content{
+  max-height:0;
+  overflow:hidden;
+  background:#f9fafb;
+  transition:max-height .4s ease, padding .4s ease;
+  padding:0 14px;
+}
+
+.card-content p,
+.card-content li{
+  font-size:13px;
+  line-height:1.6;
+  color:#374151;
+}
+
+.card.active .card-content{
+  max-height:500px;
+  padding:14px;
+}
+
+.card.active .card-header span{
+  transform:rotate(180deg);
+}
+
+ul{padding-left:18px;margin:6px 0}
+
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(15px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+/* FOOTER */
+.footer{
+  background:#d1d5db;
+  text-align:center;
+  padding:10px;
+  font-size:12px;
+  color:#374151;
+}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  .container{grid-template-columns:1fr;height:auto}
+  .map-frame{height:360px}
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">
+  <h1>Jalur Hauling dan Area Tambang</h1>
+  <p>PT. Anugerah Bara Kaltim | Dashboard SIG</p>
+</div>
+
+<div class="container">
+
+  <!-- MAP -->
+  <div class="map-card">
+    <h3>Peta Interaktif</h3>
+    <iframe class="map-frame"
+      src="https://nova-nf.github.io/Jalur-hauling-area-tambang-PT.Anugerah-Bara-Kaltim/#16/-0.5971/117.0412">
+    </iframe>
+  </div>
+
+  <!-- INFO -->
+  <div class="info-panel">
+
+    <div class="card active">
+      <div class="card-header">
+        Profil Perusahaan
+        <span>▼</span>
+      </div>
+      <div class="card-content">
+        <p>
+          PT. Anugerah Bara Kaltim merupakan perusahaan pertambangan batubara
+          yang beroperasi di Kabupaten Kutai Kartanegara, Kalimantan Timur.
+          Kegiatan utama mencakup penambangan terbuka dan pengangkutan
+          batubara melalui jalur hauling.
+        </p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        Informasi Spasial
+        <span>▼</span>
+      </div>
+      <div class="card-content">
+        <ul>
+          <li>Lokasi: Kutai Kartanegara</li>
+          <li>Komoditas: Batubara</li>
+          <li>Objek Peta: Area Tambang & Jalur Hauling</li>
+          <li>Jenis: Peta Tematik Pertambangan</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        Metodologi SIG
+        <span>▼</span>
+      </div>
+      <div class="card-content">
+        <ul>
+          <li>Pengumpulan data dari citra satelit Google</li>
+          <li>Digitasi manual area tambang dan jalur hauling</li>
+          <li>Pengolahan data vektor menggunakan QGIS</li>
+          <li>Visualisasi berbasis Web GIS (Leaflet)</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        Tujuan & Manfaat
+        <span>▼</span>
+      </div>
+      <div class="card-content">
+        <p>
+          Dashboard ini bertujuan untuk menampilkan informasi spasial
+          jalur hauling dan area tambang secara interaktif, sehingga
+          memudahkan analisis pola distribusi dan mendukung
+          pembelajaran Sistem Informasi Geografis.
+        </p>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div class="footer">
+  Dashboard SIG | Tugas Sistem Informasi Geografis
+</div>
+
+<script>
+document.querySelectorAll('.card-header').forEach(header=>{
+  header.addEventListener('click',()=>{
+    header.parentElement.classList.toggle('active');
+  });
+});
+</script>
+
+</body>
+</html>
